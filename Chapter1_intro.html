@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <title>Chapter 1: Prophecy or Consequence</title>
+  <!-- Required meta tags -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+  <link rel="stylesheet" type="text/css" href="/./CSS/eyelids.css">
+
+</head>
+
+
+<body onclick="startGame(event)"
+  style="background-image: url('https://64.media.tumblr.com/425ff1334395dfced69619f36022bcdc/dfec73af70fdec3d-0d/s2048x3072/950583600677cd0b12ff9c7c7f6088bea83909fb.gifv');">
+  <section class="hero">
+    <p id="hideMe" class="click-anywhere">Wake up. (Click)</p>
+  </section>
+  <div class="upper-eyelid" id="upperEyelid"></div>
+  <div class="bottom-eyelid" id="bottomEyelid"></div>
+  <script>
+    const hintt = document.getElementById("hideMe");
+    window.onload = function () {
+      const uEye = document.getElementById('upperEyelid');
+      const bEye = document.getElementById('bottomEyelid');
+
+      function toggleEyes() {
+        uEye.classList.toggle('open');
+        bEye.classList.toggle('open');
+      }
+
+      function openEyes() {
+        uEye.classList.add('open');
+        bEye.classList.add('open');
+      }
+
+      function blinkSequence(times, delay, afterBlinks) {
+        let count = 0;
+
+        function blink() {
+          toggleEyes(); // close or open
+
+          setTimeout(() => {
+            toggleEyes(); // open or close
+
+            count++;
+
+            if (count < times) {
+              setTimeout(blink, delay); // do next blink
+            } else if (afterBlinks) {
+              afterBlinks(); // do next step
+            }
+          }, delay);
+        }
+
+        blink();
+      }
+
+      window.startGame = function (event) {
+        if (!event.target.closest('.nav-button')) {
+          blinkSequence(3, 300, () => {
+            // After blinking, keep eyes open
+            openEyes();
+            hintt.style.display = "none";
+            
+            setTimeout(() => {
+              window.location.href = "Chapter1.html";
+            }, 3000); // 2-second delay before moving to next file
+          });
+        }
+      };
+    };
+
+
+  </script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(to bottom, #000000, #1a1a1a);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: 'Arial', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background image fade-in */
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: fadeInBG 3s ease forwards;
+  z-index: -1;
+}
+
+h1 {
+  font-size: 5em;
+  animation: fadeIn 2s ease-in-out;
+  z-index: 1;
+}
+
+.ending {
+  font-size: 1.5em;
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeIn 2s ease-in-out 2s forwards;
+  z-index: 1;
+}
+
+/* Restart button */
+button {
+  margin-top: 50px;
+  padding: 10px 25px;
+  background: #000000;
+  border: 3px solid #d1b044;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  font-family: "Press Start 2P", system-ui;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeIn 2s ease-in-out 4s forwards;
+  z-index: 1;
+  transition: background-color 0.3s;
+}
+
+
+#buttons {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}
+
+button:hover {
+  background: linear-gradient(145deg, #ffdb44, #b08800);
+}
+
+
+button:hover {
+  background-color: rgb(247, 211, 9);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInBG {
+  to { opacity: 1; }
+}

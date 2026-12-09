@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Ending 2: Dark Ending — Rise of the Eclipse Queen</title>
+  <link rel="stylesheet" type="text/css" href="CSS/notSingleDia.css">
+
+</head>
+
+<body>
+  <div id="scene">
+    <div id="background"></div>
+    <img id="character-left" class="character" src="" alt="Left Character" style="display: none;">
+    <img id="character-right" class="character" src="" alt="Right Character" style="display: none;">
+
+    <div id="option-buttons"></div>
+
+
+    <div id="cgOverlay" class="cg-overlay hidden">
+      <div class="cg-content">
+        <img id="cgHolder" />
+        <button id="closeCG">Close</button>
+      </div>
+    </div>
+
+    <div id="dialog-box">
+      <div id="name-tag">...</div>
+      <div id="dialog-text">...</div>
+
+      <div id="buttons">
+        <button id="btnBack" onclick="prevDialog()">Back</button>
+        <button id="btnNext" onclick="nextDialog()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dialogs = [
+      {
+        speaker: "...",
+        text: " Alaya’s form began to shimmer with a dark, radiant energy. Her skin deepened in hue, her eyes glowed like eclipsed moons, and obsidian wings erupted from her back.",
+        leftCharacter: null,
+        rightCharacter: null,
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "...",
+        text: " She rose into the blood-red sky, her silhouette framed by the moon she now held aloft. The earth fell silent. The people dropped to their knees in reverence.",
+        leftCharacter: null,
+        rightCharacter: null,
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        showCG: "Yes",
+        cgPath: "imgs/Alaya/AlayaFullBody/Alaya-EclipseQueen.png",
+      },
+      {
+        speaker: "...",
+        text: "Apung Silahis raised her hands to the sky.",
+        leftCharacter: null,
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-notspeak-fr.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Apung Silahis",
+        text: "The Queen of the Eclipse has risen! A new dawn has been set!",
+        leftCharacter: null,
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-speak-fr.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Datu Ambo",
+        text: " Dakilayan yu i Alaya a Madilim!",
+        leftCharacter: "imgs/Datu/datu.png",
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-notspeak-fr.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Everyone",
+        text: " Gabayan mu kami, Alaya a Madilim!",
+        leftCharacter: null,
+        rightCharacter: null,
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "...",
+        text: " From the crowd, Lakan stepped forward — slowly, reverently — and knelt before her.",
+        leftCharacter: null,
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak1-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Lakan",
+        text: " Alaya, kaluguran daka… but are you sure about this?",
+        leftCharacter: "imgs/Alaya/Alaya-EclipseQueen-f.png",
+        rightCharacter: "imgs/Lakan/lakan-notsickspeaksus-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "...",
+        text: " Hovering above, Alaya smiled, eyes softening.",
+        leftCharacter: "imgs/Alaya/Alaya-EclipseQueen-f.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: " O Kaladua ku… you always worry. That’s why I fell for you even more. But don’t fear — I’ll still be the Alaya you’ve always known, even with this power.",
+        leftCharacter: "imgs/Alaya/Alaya-EclipseQueen-f.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak1-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Lakan",
+        text: " (Smiling) Your strength, your fire — it’s why I love you, Mutya ku.",
+        leftCharacter: "imgs/Alaya/Alaya-EclipseQueen-f.png",
+        rightCharacter: "imgs/Lakan/lakan-notsickspeak1-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: " (Extending her hand) Then let’s rule this village… together.",
+        leftCharacter: "imgs/Alaya/Alaya-EclipseQueen-f.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeaksus-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: " Dark magic swirled from her fingers, enveloping Lakan. He rose — transformed — now an Engkanto, radiant and regal beside her.",
+        leftCharacter: "imgs/Alaya/Alaya-EclipseQueen-f.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeaksus-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        showCG: "Yes",
+        cgPath: "imgs/scenes/alaya-turning-lakan.png"
+      },
+      {
+        speaker: "...",
+        text: " He flew up to her, took her hand, and together they hovered above the worshiping crowd.",
+        leftCharacter: "imgs/Alaya/Alaya-EclipseQueen-f.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+
+      },
+      {
+        speaker: "Apung Silahis",
+        text: " Mabiye ing kadiliman!",
+        leftCharacter: "imgs/Alaya/Alaya-EclipseQueen-f.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+
+      },
+      {
+        speaker: "Everyone",
+        text: " Mabiye!!!",
+        leftCharacter: "imgs/ApungSilahis/apungsilahis-speak-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+
+      },
+      {
+        speaker: "Lakan",
+        text: " Para king kekatamung buwan!",
+        leftCharacter: "imgs/Alaya/Alaya-EclipseQueen-f.png",
+        rightCharacter: "imgs/Lakan/lakan-notsickspeak-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+
+      },
+      {
+        speaker: "Alaya",
+        text: " At kekatamung bale!",
+        leftCharacter: "imgs/Alaya/Alaya-EclipseQueen-f.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak-fl.png",
+        background: "imgs/bgimg/Eclipse.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        done: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "None"
+      },
+    ];
+
+    let currentIndex = 0;
+    let typing = false;
+    let typingTimeout;
+
+    function updateDialog() {
+      const current = dialogs[currentIndex];
+            const nextBtn = document.getElementById("btnNext");
+      const backBtn = document.getElementById("btnBack");
+
+      document.getElementById("name-tag").textContent = current.speaker ?? "";
+      typeText(current.text ?? "");
+
+      const leftImg = document.getElementById("character-left");
+      const rightImg = document.getElementById("character-right");
+      const bg = document.getElementById("background");
+
+      // Update background
+      bg.style.backgroundImage = current.background ? `url('${current.background}')` : "none";
+
+      // Left character
+      if (current.leftCharacter) {
+        leftImg.src = current.leftCharacter;
+        leftImg.style.display = "block";
+      } else {
+        leftImg.style.display = "none";
+      }
+
+      // Right character
+      if (current.rightCharacter) {
+        rightImg.src = current.rightCharacter;
+        rightImg.style.display = "block";
+      } else {
+        rightImg.style.display = "none";
+      }
+
+      // Dim logic
+      if (current.speaker && current.leftCharacter && current.speaker === getNameFromPath(current.leftCharacter)) {
+        leftImg.classList.remove("dim");
+        rightImg.classList.add("dim");
+      } else if (current.speaker && current.rightCharacter && current.speaker === getNameFromPath(current.rightCharacter)) {
+        rightImg.classList.remove("dim");
+        leftImg.classList.add("dim");
+      } else {
+        leftImg.classList.remove("dim");
+        rightImg.classList.remove("dim");
+      }
+
+      const optionBox = document.getElementById("option-buttons");
+      optionBox.innerHTML = "";
+
+      if (current.option1 || current.option2 || current.option3) {
+        optionBox.style.display = "flex";
+        nextBtn.style.display = "none";
+        document.getElementById("dialog-text").textContent = "";
+
+        ["option1", "option2", "option3"].forEach(key => {
+          if (current[key]) {
+            const btn = document.createElement("div");
+            btn.className = "option";
+            btn.textContent = current[key].text;
+
+            btn.onclick = () => {
+              if (current[key].url) {
+                window.location.href = current[key].url;
+              } else if (typeof current[key].goto === "number") {
+                currentIndex = current[key].goto;
+                optionBox.style.display = "none";
+                nextBtn.style.display = "inline-block";
+                updateDialog();
+              }
+            };
+
+            optionBox.appendChild(btn);
+          }
+        });
+      } else {
+        optionBox.style.display = "none";
+        nextBtn.style.display = "inline-block";
+      }
+
+      if (current.showHideBtnNext === "show") {
+        nextBtn.style.display = "inline-block";
+      }
+
+      if (current.showHideBtnNext === "none" && current.showHideBtnBack === "none") {
+        nextBtn.style.display = "none";
+        backBtn.style.display = "none";
+      } else if (current.showHideBtnBack === "none") {
+        backBtn.style.display = "none";
+      } else {
+        backBtn.style.display = "inline-block";
+      }
+
+
+      const getCGPath = document.getElementById("cgHolder");
+      if (current.showCG === "Yes") {
+        getCGPath.src = current.cgPath ?? "";
+        nextBtn.style.display = "none";
+        backBtn.style.display = "none";
+        setTimeout(() => {
+          showCG();
+          nextBtn.style.display = "inline-block";
+          backBtn.style.display = "inline-block";
+        }, 5000)
+      }
+
+
+      if (current.done === "Yes") {
+        let query = [];
+
+
+        query.push("sub=And thus began the reign of the Eclipse Queen and her beloved.");
+        query.push("secretEnd=Secret Ending 2: Dark Ending — Rise of the Eclipse Queen");
+        query.push("bgPath=imgs/bgimg/Eclipse.jpg");
+        setTimeout(() => {
+          window.location.href = `EndingScreen(secret).html?${query.join("&")}`;
+        }, 6000)
+      }
+
+      if (current.gameover === "Yes") {
+        let query = [];
+
+        const params = new URLSearchParams(window.location.search);
+        const unlockFire = params.get("unlockFire");
+        const unlockPoison = params.get("unlockPoison");
+        const unlockLight = params.get("unlockLight");
+        const unlockSTSS = params.get("unlockSTSS");
+        const unlockPotion = params.get("unlockPotion");
+        const unlockDarkElixir = params.get("unlockDarkElixir");
+        const unlockSelfHeal = params.get("unlockSelfHeal");
+        const unlockWhiteGem = params.get("unlockWhiteGem");
+
+        query.push("diedChap=Chapter4.2.html");
+
+        if (unlockFire === "Yes") {
+          query.push("unlockFire=Yes");
+        }
+
+        if (unlockPoison === "Yes") {
+          query.push("unlockPoison=Yes");
+        }
+
+        if (unlockLight === "Yes") {
+          query.push("unlockLight=Yes");
+        }
+
+        if (unlockSTSS === "Yes") {
+          query.push("unlockSTSS=Yes");
+        }
+
+        if (unlockPotion === "Yes") {
+          query.push("unlockPotion=Yes");
+        }
+
+        if (unlockDarkElixir === "Yes") {
+          query.push("unlockDarkElixir=Yes");
+        }
+
+        if (unlockSelfHeal === "Yes") {
+          query.push("unlockSelfHeal=Yes");
+        }
+
+        if (unlockWhiteGem === "Yes") {
+          query.push("unlockWhiteGem=Yes");
+        }
+
+        setTimeout(() => {
+          window.location.href = `gameover.html?${query.join("&")}`;
+        }, 6000)
+      }
+    }
+
+
+    function showCG() {
+      document.getElementById("cgOverlay").classList.add("show");
+    }
+
+    document.getElementById("closeCG").addEventListener("click", function () {
+      document.getElementById("cgOverlay").classList.remove("show");
+    });
+
+
+
+    function getNameFromPath(path) {
+      return path ? path.replace(/\.[^/.]+$/, "").split("/").pop().replace(/_/g, " ") : "";
+    }
+
+    function typeText(text) {
+      const dialogElement = document.getElementById("dialog-text");
+      dialogElement.textContent = "";
+      let i = 0;
+      typing = true;
+
+      function typeChar() {
+        if (i < text.length) {
+          dialogElement.textContent += text.charAt(i);
+          i++;
+          typingTimeout = setTimeout(typeChar, 20); //text speed
+        } else {
+          typing = false;
+        }
+      }
+
+      clearTimeout(typingTimeout);
+      typeChar();
+    }
+
+    function nextDialog() {
+      if (typing) {
+        clearTimeout(typingTimeout);
+        const current = dialogs[currentIndex];
+        document.getElementById("dialog-text").textContent = current.text ?? "";
+        typing = false;
+        document.getElementById("btnNext").disabled = false;
+        return;
+      }
+
+      const currentDialog = dialogs[currentIndex];
+
+      if (currentDialog.nextt && currentDialog.nextt.url) {
+        window.location.href = currentDialog.nextt.url;
+        return;
+      }
+
+      if (currentIndex < dialogs.length - 1) {
+        currentIndex++;
+        updateDialog();
+      }
+    }
+
+    function prevDialog() {
+      const currentDialog = dialogs[currentIndex];
+
+      if (currentDialog.backk) {
+        if (currentDialog.backk.url) {
+          window.location.href = currentDialog.backk.url;
+          return;
+        } else if (typeof currentDialog.backk.goto === "number") {
+          currentIndex = currentDialog.backk.goto;
+          updateDialog();
+          return;
+        }
+      }
+
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateDialog();
+      }
+    }
+    updateDialog();
+  </script>
+</body>
+
+</html>

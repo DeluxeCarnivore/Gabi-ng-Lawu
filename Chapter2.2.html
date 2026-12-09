@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2: The Whispering Trees</title>
+  <link rel="stylesheet" type="text/css" href="CSS/notSingleDia.css">
+
+</head>
+
+<body>
+  <div id="scene">
+    <div id="background"></div>
+    <img id="character-left" class="character" src="" alt="Left Character" style="display: none;">
+    <img id="character-right" class="character" src="" alt="Right Character" style="display: none;">
+
+    <div id="option-buttons"></div>
+
+    <div id="dialog-box">
+      <div id="name-tag">...</div>
+      <div id="dialog-text">...</div>
+
+      <div id="buttons">
+        <button id="btnBack" onclick="prevDialog()">Back</button>
+        <button id="btnNext" onclick="nextDialog()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dialogs = [
+      {
+        speaker: "...",
+        text: "Alaya started running to the next phase of the training and suddenly she heard a familiar voice.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: "Chapter2.html" },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "Lakan(?)",
+        text: "Alaya... Alaya..",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: "Kaladua ku?",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal4-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "...",
+        text: "Lakan(?), soon appeared from the shadows, bloodied, weak and Alaya was shocked.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak-fl.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Lakan(?)",
+        text: "Mutya ku, I am so sorry, our people suddenly got attacked, and I’ve been looking for you. Please Mutya ku, let’s get out of here.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal2-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-notsickspeak1-fl.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: null,
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal1-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak-fl.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        option1: {text: "YOU’RE NOT LAKAN!", goto: 6},
+         option2: {text: "Use a Potion to test if it’s him.", goto: 13},
+          option3: {text: "Leave with Lakan(?).", goto: 16},
+      },
+            {
+        speaker: "...",
+        text: "Alaya started to chuckle at how Lakan(?) acted.",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal3-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak-fl.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        showHideBtnBack: "none"
+      },
+                  {
+        speaker: "Alaya",
+        text: "You do look like him, but I know that my Kaladua is as strong as a rock, so strong it’s impossible for him to get injured, even if he gets the worse illnesses.",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal1-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak-fl.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+                        {
+        speaker: "Alaya",
+        text: "And that’s why he became a great Maginoo, where it captivated me and made me wanna be with him forever. But you, however, are not the man I fell in love with.",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal4-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeaksus-fr.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+                              {
+        speaker: "...",
+        text: "Alaya got furious and prepared her Balisong. The fake Lakan got so furious he ended up revealing himself as an Aswang.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakangry-fl.png",
+        rightCharacter: "imgs/Monster/AswangTransparent.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+                                    {
+        speaker: "...",
+        text: "He quickly ran to her while growling but with Alaya’s agileness, she quickly avoided him and went behind him.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakangry-fl.png",
+        rightCharacter: "imgs/Monster/AswangTransparent.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+                                          {
+        speaker: "...",
+        text: "She swung her Balisong with all her might, she ended up splitting the aswang’s body in half with just her Balisong.",
+        leftCharacter: "imgs/Monster/AswangTransparent.png",
+        rightCharacter: "imgs/Alaya/alaya-notspeakangry-fr.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+                                                {
+        speaker: "...",
+        text: "*Alaya gained the ability of super strength and super speed.*",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal1-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: "" },
+        backk: { url: null },
+        done: "Yes",
+        unlockSTSS: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      },
+                              {
+        speaker: "Alaya",
+        text: "(Shows herbs) You know you loved these special herbs right. This is a potion made from those special herbs. If it is really you, you wouldn't mind getting it all over you right?",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal2-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak-fl.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null, goto: 5 },
+        showHideBtnBack: "none"
+      },
+                                    {
+        speaker: "...",
+        text: "Alaya then threw the potion at him, and Lakan(?) revealed its true form, it turned out to be an 'Aswang', screaming in pain as it combust into flames turning to into nothing but mere dust.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Monster/AswangTransparent.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+                                          {
+        speaker: "...",
+        text: "Alaya gained the ability to synthesize potions using herbs.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal1-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        unlockPotion: "Yes",
+        nextt: { url: "" },
+        backk: { url: null },
+        done: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      },
+                                          {
+        speaker: "Alaya",
+        text: "Oh kaladua ku, it has been so hard training like this, and it feels so brutal. I hate being like this…",
+        leftCharacter: "imgs/Alaya/alaya-speakworried1-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-notsicknotspeak-fl.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null, goto: 5 },
+        showHideBtnBack: "none"
+      },
+                                                {
+        speaker: "Alaya",
+        text: "Alaya started crying and hugged Lakan(?) and it hugged her back and kissed her on her forehead.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-notsickspeak1-fl.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+                                                      {
+        speaker: "Lakan(?)",
+        text: "Kaluguran daka, Kaladua ku...",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-notsickspeak1-fl.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+                                                            {
+        speaker: "...",
+        text: "Lakan(?) then revealed its true form. It was an aswang pretending to be Lakan and ate Alaya alive.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Monster/AswangTransparent.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: "gameover.html?diedChap=Chapter2.2.html" },
+        backk: { url: null },
+        showHideBtnBack: "none"
+      },
+
+    ];
+
+    let currentIndex = 0;
+    let typing = false;
+    let typingTimeout;
+
+    function updateDialog() {
+      const current = dialogs[currentIndex];
+
+      document.getElementById("name-tag").textContent = current.speaker ?? "";
+      typeText(current.text ?? "");
+
+      const leftImg = document.getElementById("character-left");
+      const rightImg = document.getElementById("character-right");
+      const bg = document.getElementById("background");
+
+      // Update background
+      bg.style.backgroundImage = current.background ? `url('${current.background}')` : "none";
+
+      // Left character
+      if (current.leftCharacter) {
+        leftImg.src = current.leftCharacter;
+        leftImg.style.display = "block";
+      } else {
+        leftImg.style.display = "none";
+      }
+
+      // Right character
+      if (current.rightCharacter) {
+        rightImg.src = current.rightCharacter;
+        rightImg.style.display = "block";
+      } else {
+        rightImg.style.display = "none";
+      }
+
+      // Dim logic
+      if (current.speaker && current.leftCharacter && current.speaker === getNameFromPath(current.leftCharacter)) {
+        leftImg.classList.remove("dim");
+        rightImg.classList.add("dim");
+      } else if (current.speaker && current.rightCharacter && current.speaker === getNameFromPath(current.rightCharacter)) {
+        rightImg.classList.remove("dim");
+        leftImg.classList.add("dim");
+      } else {
+        leftImg.classList.remove("dim");
+        rightImg.classList.remove("dim");
+      }
+
+      const optionBox = document.getElementById("option-buttons");
+      const nextBtn = document.getElementById("btnNext");
+      const backBtn = document.getElementById("btnBack");
+      optionBox.innerHTML = "";
+
+      if (current.option1 || current.option2 || current.option3) {
+        optionBox.style.display = "flex";
+        nextBtn.style.display = "none";
+        document.getElementById("dialog-text").textContent = "";
+
+        ["option1", "option2", "option3"].forEach(key => {
+          if (current[key]) {
+            const btn = document.createElement("div");
+            btn.className = "option";
+            btn.textContent = current[key].text;
+
+            btn.onclick = () => {
+              if (current[key].url) {
+                window.location.href = current[key].url;
+              } else if (typeof current[key].goto === "number") {
+                currentIndex = current[key].goto;
+                optionBox.style.display = "none";
+                nextBtn.style.display = "inline-block";
+                updateDialog();
+              }
+            };
+
+            optionBox.appendChild(btn);
+          }
+        });
+      } else {
+        optionBox.style.display = "none";
+        nextBtn.style.display = "inline-block";
+      }
+
+      
+      if (current.showHideBtnNext === "show") {
+        nextBtn.style.display = "inline-block";
+      }
+
+      if (current.showHideBtnNext === "none" && current.showHideBtnBack === "none") {
+        nextBtn.style.display = "none";
+        backBtn.style.display = "none";
+      } else if (current.showHideBtnBack === "none") {
+        backBtn.style.display = "none";
+      } else {
+        backBtn.style.display = "inline-block";
+      }
+
+if (current.done === "Yes") {
+const params = new URLSearchParams(window.location.search);
+const unlockLight = params.get("unlockLight");
+const unlockPoison = params.get("unlockPoison");
+const unlockFire = params.get("unlockFire");
+let query = [];
+
+if (current.unlockPotion === "Yes") {
+  query.push("unlockPotion=Yes");
+}
+
+if (unlockPoison === "Yes") {
+  query.push("unlockPoison=Yes");
+}
+
+if (unlockLight === "Yes") {
+  query.push("unlockLight=Yes");
+}
+
+if (unlockFire === "Yes") {
+  query.push("unlockFire=Yes");
+}
+
+if(current.unlockSTSS === "Yes") {
+  query.push("unlockSTSS=Yes");
+}
+
+if (query.length > 0) {
+  setTimeout(() => {
+    window.location.href = `Chapter3_Title.html?${query.join("&")}`;
+  }, 6000)
+  
+}
+}
+
+
+    }
+
+    function getNameFromPath(path) {
+      return path ? path.replace(/\.[^/.]+$/, "").split("/").pop().replace(/_/g, " ") : "";
+    }
+
+    function typeText(text) {
+      const dialogElement = document.getElementById("dialog-text");
+      dialogElement.textContent = "";
+      let i = 0;
+      typing = true;
+
+      function typeChar() {
+        if (i < text.length) {
+          dialogElement.textContent += text.charAt(i);
+          i++;
+          typingTimeout = setTimeout(typeChar, 30); //text speed
+        } else {
+          typing = false;
+        }
+      }
+
+      clearTimeout(typingTimeout);
+      typeChar();
+    }
+
+    function nextDialog() {
+      if (typing) {
+        clearTimeout(typingTimeout);
+        const current = dialogs[currentIndex];
+        document.getElementById("dialog-text").textContent = current.text ?? "";
+        typing = false;
+        document.getElementById("btnNext").disabled = false;
+        return;
+      }
+
+      const currentDialog = dialogs[currentIndex];
+
+      if (currentDialog.nextt && currentDialog.nextt.url) {
+        window.location.href = currentDialog.nextt.url;
+        return;
+      }
+
+      if (currentIndex < dialogs.length - 1) {
+        currentIndex++;
+        updateDialog();
+      }
+    }
+
+
+    function prevDialog() {
+      const currentDialog = dialogs[currentIndex];
+      if (currentDialog.backk && currentDialog.backk.url) {
+        window.location.href = currentDialog.backk.url;
+        return;
+      }
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateDialog();
+      }
+    }
+    updateDialog();
+  </script>
+</body>
+
+</html>

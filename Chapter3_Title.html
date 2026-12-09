@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Chapter Intermission</title>
+  <link rel="stylesheet" href="CSS/chapterTitle/chapterTitle.css">
+</head>
+
+<body style="background: url(imgs/bgimg/tunnel.png) no-repeat center center/cover;">
+  <div class="overlay">
+    <div class="chapter-title">Chapter 3: From the Dark and the Light</div>
+    <div class="subtitle">Where Shadows Fade and Hope Begins</div>
+    <button class="continue-btn" onclick="goToNext()">Continue</button>
+  </div>
+
+  <script>
+    function goToNext() {
+      let query = [];
+
+      const params = new URLSearchParams(window.location.search);
+      const unlockPotion = params.get("unlockPotion");
+      const unlockLight = params.get("unlockLight");
+      const unlockSTSS = params.get("unlockSTSS");
+      const unlockFire = params.get("unlockFire");
+      const unlockPoison = params.get("unlockPoison");
+
+      if (unlockPotion === "Yes") {
+        query.push("unlockPotion=Yes");
+      }
+
+      if (unlockLight === "Yes") {
+        query.push("unlockLight=Yes");
+      }
+
+      if (unlockSTSS === "Yes") {
+        query.push("unlockSTSS=Yes");
+      }
+
+      if (unlockFire === "Yes") {
+        query.push("unlockFire=Yes");
+      }
+
+      if (unlockPoison === "Yes") {
+        query.push("unlockPoison=Yes");
+      }
+
+      if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes") {
+        window.location.href = `Chapter3.html?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes") {
+        window.location.href = `Chapter3RouteC.html?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes") {
+        window.location.href = `Chapter3.html?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes") {
+        window.location.href = `Chapter3RouteB.html?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockSTSS === "Yes") {
+        window.location.href = `Chapter3.html?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPotion === "Yes") {
+        window.location.href = `Chapter3RouteA.html?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockSTSS === "Yes") {
+        window.location.href = `Chapter3.html?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockPotion === "Yes") {
+        window.location.href = `Chapter3RouteA.html?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockSTSS === "Yes") {
+        window.location.href = `Chapter3RouteB.html?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockPoison === "Yes") {
+        window.location.href = `Chapter3RouteB.html?${query.join("&")}`;
+      } else if (unlockFire === "Yes") {
+        window.location.href = `Chapter3.html?${query.join("&")}`;
+      } else if (unlockPoison === "Yes") {
+        window.location.href = `Chapter3.html?${query.join("&")}`;
+      } else if (unlockLight === "Yes") {
+        window.location.href = `Chapter3RouteB.html?${query.join("&")}`;
+      } else if (unlockSTSS === "Yes") {
+        window.location.href = `Chapter3.html?${query.join("&")}`;
+      } else if (unlockPotion === "Yes") {
+        window.location.href = `Chapter3RouteA.html?${query.join("&")}`;
+      }
+
+    }
+  </script>
+</body>
+
+</html>

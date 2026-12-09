@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2: The Whispering Trees</title>
+  <link rel="stylesheet" type="text/css" href="CSS/notSingleDia.css">
+
+</head>
+
+<body>
+  <div id="scene">
+    <div id="background"></div>
+    <img id="character-left" class="character" src="" alt="Left Character" style="display: none;">
+    <img id="character-right" class="character" src="" alt="Right Character" style="display: none;">
+
+    <div id="option-buttons"></div>
+
+    <div id="dialog-box">
+      <div id="name-tag">...</div>
+      <div id="dialog-text">...</div>
+
+      <div id="buttons">
+        <button id="btnBack" onclick="prevDialog()">Back</button>
+        <button id="btnNext" onclick="nextDialog()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dialogs = [
+      {
+        speaker: "...",
+        text: "Alaya has continued forward into the journey, when all of the sudden, yellow glowing eyes were below her. What will she do?",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: null,
+        leftCharacter: "imgs/Alaya/alaya-notspeakangry-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        option1: { text: "Throw her poison trinket at them and enhance it with your senses.", goto: 2 },
+        option2: { text: "Throw her balisong at them like a boomerang.", goto: 4 },
+        option3: { text: "Use your senses which was enhanced through the drink and manipulate the balisong into blinding their eyes.", goto: 5 },
+      },
+      {
+        speaker: "...",
+        text: "Alaya threw the poison trinket at them and with her senses from the drink, she spreaded the poisonous smoke even further, causing the Duwendes to vomit blood and die.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal2-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null, goto: 1 },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "...",
+        text: "*Alaya has gained the ability to manipulate poison.*",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        unlockPoison: "Yes",
+        done: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "...",
+        text: "Alaya grabbed her balisong and threw it at them like a boomerang but one fast duwende catched the balisong then ran at her, jumped at her and slashed her throat.",
+        leftCharacter: "imgs/Alaya/handExtend/alaya-speakworried-fl.png",
+        rightCharacter: "imgs/Monster/duwende1.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: `gameover.html?diedChap=Chapter2.1.html` },
+        backk: { url: null, goto: 1 },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "...",
+        text: "Alaya closed her eyes and jumped up high and so did the Duwendes, revealing themselves. Her balisong shone brightly as it flew to them and slashed them sideways on the eyes. The duwendes lost their balance and fell head first to the ground.",
+        leftCharacter: "imgs/Alaya/alaya-speakangry1-fl.png",
+        rightCharacter: "imgs/Monster/duwende1.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "...",
+        text: "*Alaya gained the ability to manipulate light.*",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        unlockLight: "Yes",
+        done: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      }
+
+
+    ];
+
+    let currentIndex = 0;
+    let typing = false;
+    let typingTimeout;
+
+ function updateDialog() {
+  const current = dialogs[currentIndex];
+
+  const nextBtn = document.getElementById("btnNext");
+  const backBtn = document.getElementById("btnBack");
+  const optionBox = document.getElementById("option-buttons");
+
+  document.getElementById("name-tag").textContent = current.speaker ?? "";
+  typeText(current.text ?? "");
+
+  const leftImg = document.getElementById("character-left");
+  const rightImg = document.getElementById("character-right");
+  const bg = document.getElementById("background");
+
+
+  bg.style.backgroundImage = current.background ? `url('${current.background}')` : "none";
+
+  // Left character
+  if (current.leftCharacter) {
+    leftImg.src = current.leftCharacter;
+    leftImg.style.display = "block";
+  } else {
+    leftImg.style.display = "none";
+  }
+
+  // Right character
+  if (current.rightCharacter) {
+    rightImg.src = current.rightCharacter;
+    rightImg.style.display = "block";
+  } else {
+    rightImg.style.display = "none";
+  }
+
+
+  if (current.speaker && current.leftCharacter && current.speaker === getNameFromPath(current.leftCharacter)) {
+    leftImg.classList.remove("dim");
+    rightImg.classList.add("dim");
+  } else if (current.speaker && current.rightCharacter && current.speaker === getNameFromPath(current.rightCharacter)) {
+    rightImg.classList.remove("dim");
+    leftImg.classList.add("dim");
+  } else {
+    leftImg.classList.remove("dim");
+    rightImg.classList.remove("dim");
+  }
+
+  optionBox.innerHTML = "";
+
+  if (current.option1 || current.option2 || current.option3) {
+    optionBox.style.display = "flex";
+    nextBtn.style.display = "none";
+    document.getElementById("dialog-text").textContent = "";
+
+    ["option1", "option2", "option3"].forEach(key => {
+      if (current[key]) {
+        const btn = document.createElement("div");
+        btn.className = "option";
+        btn.textContent = current[key].text;
+
+        btn.onclick = () => {
+          if (current[key].url) {
+            window.location.href = current[key].url;
+          } else if (typeof current[key].goto === "number") {
+            currentIndex = current[key].goto;
+            optionBox.style.display = "none";
+            nextBtn.style.display = "inline-block";
+            updateDialog();
+          }
+        };
+
+        optionBox.appendChild(btn);
+      }
+    });
+  } else {
+    optionBox.style.display = "none";
+    nextBtn.style.display = "inline-block";
+  }
+
+  
+  if (current.showHideBtnNext === "show") {
+    nextBtn.style.display = "inline-block";
+  }
+
+  if (current.showHideBtnNext === "none" && current.showHideBtnBack === "none") {
+    nextBtn.style.display = "none";
+    backBtn.style.display = "none";
+  } else if (current.showHideBtnBack === "none") {
+    backBtn.style.display = "none";
+  } else {
+    backBtn.style.display = "inline-block";
+  }
+
+  if (current.done === "Yes") {
+    const params = new URLSearchParams(window.location.search);
+    const unlockFire = params.get("unlockFire");
+
+    let query = [];
+
+    if (current.unlockLight === "Yes") {
+      query.push("unlockLight=Yes");
+    }
+
+    if (unlockFire === "Yes") {
+      query.push("unlockFire=Yes");
+    }
+
+    if (current.unlockPoison === "Yes") {
+      query.push("unlockPoison=Yes");
+    }
+
+    if (query.length > 0) {
+      setTimeout(() => {
+        window.location.href = `Chapter2.2.html?${query.join("&")}`;
+      }, 3000);
+    }
+  }
+}
+
+
+    function getNameFromPath(path) {
+      return path ? path.replace(/\.[^/.]+$/, "").split("/").pop().replace(/_/g, " ") : "";
+    }
+
+    function typeText(text) {
+      const dialogElement = document.getElementById("dialog-text");
+      dialogElement.textContent = "";
+      let i = 0;
+      typing = true;
+
+      function typeChar() {
+        if (i < text.length) {
+          dialogElement.textContent += text.charAt(i);
+          i++;
+          typingTimeout = setTimeout(typeChar, 30); //text speed
+        } else {
+          typing = false;
+        }
+      }
+
+      clearTimeout(typingTimeout);
+      typeChar();
+    }
+
+    function nextDialog() {
+      if (typing) {
+        clearTimeout(typingTimeout);
+        const current = dialogs[currentIndex];
+        document.getElementById("dialog-text").textContent = current.text ?? "";
+        typing = false;
+        document.getElementById("btnNext").disabled = false;
+        return;
+      }
+
+      const currentDialog = dialogs[currentIndex];
+
+      if (currentDialog.nextt && currentDialog.nextt.url) {
+        window.location.href = currentDialog.nextt.url;
+        return;
+      }
+
+      if (currentIndex < dialogs.length - 1) {
+        currentIndex++;
+        updateDialog();
+      }
+    }
+
+    function prevDialog() {
+      const currentDialog = dialogs[currentIndex];
+
+      if (currentDialog.backk) {
+        if (currentDialog.backk.url) {
+          window.location.href = currentDialog.backk.url;
+          return;
+        } else if (typeof currentDialog.backk.goto === "number") {
+          currentIndex = currentDialog.backk.goto;
+          updateDialog();
+          return;
+        }
+      }
+
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateDialog();
+      }
+    }
+    updateDialog();
+  </script>
+</body>
+
+</html>

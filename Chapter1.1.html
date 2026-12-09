@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 1: Accept the Prophecy or Face the Consequence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" type="text/css" href="CSS/notSingleDia.css">
+</head>
+
+<body>
+  <div id="scene">
+    <div id="background"></div>
+    <img id="character-left" class="character" src="" alt="Left Character" style="display: none;">
+    <img id="character-right" class="character" src="" alt="Right Character" style="display: none;">
+
+    <div id="option-buttons"></div>
+
+    <div id="cgOverlay" class="cg-overlay hidden">
+      <div class="cg-content">
+        <img id="cgHolder" alt="Dragon CG" />
+        <button id="closeCG">Close</button>
+      </div>
+    </div>
+
+
+
+    <div class="intro-container show" id="intro">
+      <div class="character-card">
+        <img id="charArt" alt="Alaya">
+        <h2 id="charName">...</h2>
+        <p id="charTitle" class="title">...</p>
+        <p id="desc" class="description">...</p>
+        <button onclick="hideIntro()">Close</button>
+      </div>
+    </div>
+
+    <div id="dialog-box">
+      <div id="name-tag">...</div>
+      <div id="dialog-text">...</div>
+
+      <div id="buttons">
+        <button id="btnBack" onclick="prevDialog()">Back</button>
+        <button id="btnNext" onclick="nextDialog()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dialogs = [
+      {
+        speaker: "Girl A",
+        text: "Alaya! Alaya!",
+        leftCharacter: "imgs/girlA/girlA.png",
+        rightCharacter: "imgs/Alaya/alaya-notspeakworried-fr.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: "chapter1.html" },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "Alaya",
+        text: "What's wrong?",
+        leftCharacter: "imgs/girlA/girlA.png",
+        rightCharacter: "imgs/Alaya/alaya-speakworried-fr.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Girl A",
+        text: "Lakan! Lakan! He’s not feeling well!",
+        leftCharacter: "imgs/girlA/girlA.png",
+        rightCharacter: "imgs/Alaya/alaya-notspeakworried-fr.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "Alaya was shocked that something went wrong with Lakan, her Maginoo (nobleman) lover. So she got up quickly and ran with the child to the medical base.",
+        leftCharacter: null,
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "When Alaya arrived, she suddenly felt heartbroken seeing her husband pale, weak, shaking and his body weight losing. Usually he’s a strong nobleman who would stop at nothing!",
+        leftCharacter: null,
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "But now seeing him sick like this, makes Alaya shake in fear and tear up. Slowly, she walked up to her husband lying at a bed, kneeling beside him and holding his hand.",
+        leftCharacter: null,
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Alaya",
+        text: "O-Oh Kaladua ku, what has happened to you?! You always have been strong, but now it breaks my heart seeing you like this.",
+        leftCharacter: "imgs/Alaya/alaya-speakworried1-fl.png",
+        rightCharacter: "/imgs/Lakan/lakan-sicknotspeaknormal1-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Lakan",
+        text: "I am so sorry Mutya ku, I was just on night duty, when I saw something flying up in the night sky.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sickspeaknormal2-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        charIntro: "Yes",
+        charArtPath: "imgs/Lakan/LakanFullBody/lakan-fullbody.png",
+        charNameset: "Lakan",
+        charDescset: "Lakan was born from a warrior tribe whose thunder once ruled the battlefield—now silenced, crushed beneath the weight of relentless foes.",
+        charTitleset: "The Fearless nobleman, and Alaya's Husband."
+      },
+      {
+        speaker: "Lakan",
+        text: "But when it looked at me, suddenly I felt weak and collapsed. I couldn’t get up, let alone move.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sickspeaknormal2-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "But then, an old woman with her staff approaches Alaya and Lakan; it’s Apung Silahis, Alaya’s Babaylan grandmother.",
+        leftCharacter: null,
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-notspeak-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Apung Silahis",
+        text: "And what does this creature look like, Lakan?",
+        leftCharacter: "/imgs/Lakan/lakan-sicknotspeaknormal1-fr.png",
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-speak-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        charIntro: "Yes",
+        charArtPath: "imgs/ApungSilahis/apungsilahis-notspeak-fl.png",
+        charNameset: "Apung Silahis",
+        charDescset: "Born beneath the tri-star’s light, the ancient seer glimpsed the threads of fate and whispered the prophecy of the chosen who would bring the dawn.",
+        charTitleset: "Alaya's Grandmother"
+      },
+      {
+        speaker: "Alaya",
+        text: "Apu…",
+        leftCharacter: "imgs/Alaya/alaya-speakworried1-fl.png",
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-notspeak-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Lakan",
+        text: "It looks like a dragon, but has the similar features of a bird. It’s huge and has scales, but it looks like it has a beak and feathered wings… and it was as if it was going after the moon…",
+        leftCharacter: "imgs/Lakan/lakan-sickspeaknormal-fr.png",
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-notspeak-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "Somehow… it sounds familiar to Alaya.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Apung Silahis",
+        text: "Oh dear..the Lawu…it has come back again…I knew this day had come..but somehow I haven’t dreamt of it…I think someone else has recived the prophecy…",
+        leftCharacter: "imgs/ApungSilahis/apungsilahis-speak-fl.png",
+        rightCharacter: "imgs/Alaya/alaya-notspeakworried-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Alaya",
+        text: "So that’s what it was? I've dreamed of it for a month now, Apu. I thought it was nothing- just a dream...",
+        leftCharacter: "imgs/ApungSilahis/apungsilahis-notspeak-fl.png",
+        rightCharacter: "imgs/Alaya/handExtend/alaya-speakworried-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Apung Silahis",
+        text: "You had a dream?... My child, so it was you who had our generation’s prophecy...",
+        leftCharacter: "imgs/ApungSilahis/apungsilahis-speak-fl.png",
+        rightCharacter: "imgs/Alaya/alaya-notspeakworried-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Alaya",
+        text: "Prophecy?",
+        leftCharacter: "imgs/ApungSilahis/apungsilahis-notspeak-fl.png",
+        rightCharacter: "imgs/Alaya/alaya-speaknormal1-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Apung Silahis",
+        text: "It has been passed down to generations of our families to fight the Lawu, the moon-eating dragon. And when you look into its eyes just like Lakan, it would give you famine, which it may not be survivable if not defeated.",
+        leftCharacter: "imgs/ApungSilahis/apungsilahis-speak-fl.png",
+        rightCharacter: "imgs/Alaya/alaya-notspeakworried-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Apung Silahis",
+        text: "But for you, my dear child, you are immune to it as the prophecy wants you to defeat the Lawu this time.",
+        leftCharacter: "imgs/ApungSilahis/apungsilahis-speak-fl.png",
+        rightCharacter: "imgs/Alaya/alaya-notspeaknormal2-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Alaya",
+        text: null,
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal2-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        option1: { text: "I received the prophecy, and I will face it head on.", goto: 21 },
+        option2: { text: "I-I don’t know Apu…", goto: 21 },
+        option3: { text: "The prophecy chooses me?", goto: 21 }
+      },
+      {
+        speaker: "Apung Silahis",
+        text: "By doing this, you will not only save lives, including Lakan, but you will also replace me as a babaylan, maybe more than that.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal1-fl.png",
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-speak-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "Apung Silahis",
+        text: "I had a scar defeating the Lawu before when I was your age (showing the scar) but look where it got me now. Don’t you want that for you and Lakan?",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-speak-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Lakan",
+        text: "Mutya ku, please think this through. I’ll try to be okay for you…just please..don’t do this.",
+        leftCharacter: "imgs/Lakan/lakan-sickspeaknormal2-fr.png",
+        rightCharacter: "imgs/Alaya/alaya-notspeakworried-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Alaya",
+        text: null,
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal1-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        option1: { text: "Accept the prophecy?", goto: 25 },
+        option2: { text: "Decline and stay with Lakan.", goto: 37 },
+      },
+      {
+        speaker: "...",
+        text: "Alaya went to Lakan and hugged him.",
+        leftCharacter: "imgs/Alaya/handExtend/alaya-speaknormal-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sicknotspeaknormal1-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "Alaya",
+        text: "Kaladua ku, I have to do this. I can’t afford to lose you like this. Remember, we’re getting married soon and we planned to start a new life and have children together.",
+        leftCharacter: "imgs/Alaya/alaya-speakworried1-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sicknotspeaknormal1-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: "And maybe if I end up having Apu’s footsteps, it will help all of us, especially our future children.",
+        leftCharacter: "imgs/Alaya/alaya-speakworried-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sicknotspeaknormal1-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Lakan",
+        text: "But…what if you get gravely injured or worse... die.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal1-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sickspeaknormal1-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: "No… I will survive..I’ll make sure of it.",
+        leftCharacter: "imgs/Alaya/handExtend/alaya-speakworried-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sicknotspeaknormal1-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Lakan",
+        text: "Your bravery and confidence are the main reasons why I fell for you the most Mutya ku, but please be careful, I beg you.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sickspeaknormal2-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: "I will, I promise.",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal1-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sickspeaknormal2-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "...",
+        text: "Alaya pulled Lakan and went for a kiss.",
+        leftCharacter: "imgs/Alaya/handExtend/alaya-speaknormal-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sicknotspeaknormal1-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        showCG: "Yes",
+        cgPath: "imgs/scenes/AlayaKissesLakan.png",
+      },
+      {
+        speaker: "Alaya",
+        text: "Kaluguran daka...",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal3-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sickspeaknormal2-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Lakan",
+        text: "Kaluguran daka rin…please stay alive.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sickspeaknormal2-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Apung Silahis",
+        text: "I’ll train you my child, You do not need to worry. Now we better go now, the Lawu is nearer than expected.",
+        leftCharacter: "imgs/ApungSilahis/apungsilahis-speak-fl.png",
+        rightCharacter: "imgs/Alaya/alaya-notspeaknormal-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "...",
+        text: "Alaya let go of Lakan and left together with Apung Silahis to start the training...",
+        leftCharacter: "imgs/ApungSilahis/apungsilahis-notspeak-fl.png",
+        rightCharacter: "imgs/Alaya/alaya-notspeaknormal-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: "Chapter2_Title.html" },
+        backk: { url: null },
+                showCG: "Yes",
+        cgPath: "imgs/scenes/AlayaNLakanSeparation.png",
+
+      },
+      {
+        speaker: "Alaya",
+        text: "I’m sorry Apu..but I can’t do it. The prophecy has chosen the wrong person. And I rather be with Lakan than lose myself.",
+        leftCharacter: "imgs/Alaya/alaya-speakworried1-fl.png",
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-notspeak-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null, goto: 24 },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "Apung Silahis",
+        text: "You are making a big mistake my child…but I respect it.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/ApungSilahis/apungsilahis-speak-fr.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "...",
+        text: "Apung Silahis left and Alaya hugged Lakan.",
+        leftCharacter: null,
+        rightCharacter: null,
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: "It’s not worth it if it means sacrificing myself and I’ll never see you again. Kaluguran daka, Kaladua ku!",
+        leftCharacter: "imgs/Alaya/handExtend/alaya-speaknormal-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sickspeaknormal2-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Lakan",
+        text: "Kaluguran daka rin, Mutya ku!",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal2-fl.png",
+        rightCharacter: "imgs/Lakan/lakan-sickspeaknormal2-fl.png",
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "...",
+        text: "As they spent their whole night together, people were screaming as people were dying of the famine after the Lawu arrived.",
+        leftCharacter: null,
+        rightCharacter: null,
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "...",
+        text: "Meanwhile, Lakan had died in his sleep after the famine got worse and soon it also got Alaya after declining the prophecy and also died in her sleep together with Lakan.",
+        leftCharacter: null,
+        rightCharacter: null,
+        background: "imgs/bgimg/Room_RestingLakan.jpg",
+        nextt: { url: null },
+        backk: { url: null },
+        done: "Yes",
+        BadEnding: "Yes",
+         showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      },
+    ];
+
+    let currentIndex = 0;
+    let typing = false;
+    let typingTimeout;
+
+    function updateDialog() {
+      const current = dialogs[currentIndex];
+
+      document.getElementById("name-tag").textContent = current.speaker ?? "";
+      typeText(current.text ?? "");
+
+      const leftImg = document.getElementById("character-left");
+      const rightImg = document.getElementById("character-right");
+      const bg = document.getElementById("background");
+
+  
+
+      // Update background
+      bg.style.backgroundImage = current.background ? `url('${current.background}')` : "none";
+
+      // Left character
+      if (current.leftCharacter) {
+        leftImg.src = current.leftCharacter;
+        leftImg.style.display = "block";
+      } else {
+        leftImg.style.display = "none";
+      }
+
+      // Right character
+      if (current.rightCharacter) {
+        rightImg.src = current.rightCharacter;
+        rightImg.style.display = "block";
+      } else {
+        rightImg.style.display = "none";
+      }
+
+      // Dim logic
+      if (current.speaker && current.leftCharacter && current.speaker === getNameFromPath(current.leftCharacter)) {
+        leftImg.classList.remove("dim");
+        rightImg.classList.add("dim");
+      } else if (current.speaker && current.rightCharacter && current.speaker === getNameFromPath(current.rightCharacter)) {
+        rightImg.classList.remove("dim");
+        leftImg.classList.add("dim");
+      } else {
+        leftImg.classList.remove("dim");
+        rightImg.classList.remove("dim");
+      }
+
+      const optionBox = document.getElementById("option-buttons");
+      const nextBtn = document.getElementById("btnNext");
+      const backBtn = document.getElementById("btnBack");
+      optionBox.innerHTML = "";
+
+      if (current.option1 || current.option2 || current.option3) {
+        optionBox.style.display = "flex";
+        nextBtn.style.display = "none";
+        document.getElementById("dialog-text").textContent = "";
+
+        ["option1", "option2", "option3"].forEach(key => {
+          if (current[key]) {
+            const btn = document.createElement("div");
+            btn.className = "option";
+            btn.textContent = current[key].text;
+
+            btn.onclick = () => {
+              if (current[key].url) {
+                window.location.href = current[key].url;
+              } else if (typeof current[key].goto === "number") {
+                currentIndex = current[key].goto;
+                optionBox.style.display = "none";
+                nextBtn.style.display = "inline-block";
+                updateDialog();
+              }
+            };
+
+            optionBox.appendChild(btn);
+          }
+        });
+      } else {
+        optionBox.style.display = "none";
+        nextBtn.style.display = "inline-block";
+      }
+      if (current.showHideBtnNext === "show") {
+        nextBtn.style.display = "inline-block";
+      }
+
+      if (current.showHideBtnNext === "none" && current.showHideBtnBack === "none") {
+        nextBtn.style.display = "none";
+        backBtn.style.display = "none";
+      } else if (current.showHideBtnBack === "none") {
+        backBtn.style.display = "none";
+      } else {
+        backBtn.style.display = "inline-block";
+      }
+
+           if (current.done === "Yes") {
+        let query = [];
+            query.push("sub=Alaya ignored the prophesy. She and Lakan died- the world ended.")
+            query.push("chap=1.1.html")
+        if (current.BadEnding === "Yes") {
+          setTimeout(() => {
+            window.location.href = `EndingScreen(bad).html?${query.join("&")}`;
+          }, 6000)
+        } 
+      }
+
+      const getContainer = document.getElementById("intro");
+      const charTitle = document.getElementById("charTitle");
+      const charArt = document.getElementById("charArt");
+      const charName = document.getElementById("charName");
+      const charDesc = document.getElementById("desc");
+
+      if (current.charIntro === "Yes") {
+        charTitle.textContent = current.charTitleset ?? "";
+        charArt.src = current.charArtPath ?? "";
+        charName.textContent = current.charNameset ?? "";
+        charDesc.textContent = current.charDescset ?? "";
+        showIntro();
+      } else {
+        getContainer.classList.remove('show', 'hide');
+      }
+
+      const getCGPath = document.getElementById("cgHolder");
+      if (current.showCG === "Yes") {
+        getCGPath.src = current.cgPath ?? "";
+        backBtn.style.display = "none";
+         nextBtn.style.display = "none";
+        setTimeout(() => {
+          showCG();
+          backBtn.style.display = "inline-block";
+          nextBtn.style.display = "inline-block";
+        }, 4000)
+      }
+    }
+  
+
+    function showIntro() {
+      document.getElementById('intro').classList.add('show');
+    }
+
+    function hideIntro() {
+      document.getElementById('intro').classList.add('hide');
+    }
+
+    function showCG() {
+      document.getElementById("cgOverlay").classList.add("show");
+    }
+
+    document.getElementById("closeCG").addEventListener("click", function () {
+      document.getElementById("cgOverlay").classList.remove("show");
+    });
+
+    function getNameFromPath(path) {
+      return path ? path.replace(/\.[^/.]+$/, "").split("/").pop().replace(/_/g, " ") : "";
+    }
+
+    function typeText(text) {
+      const dialogElement = document.getElementById("dialog-text");
+      dialogElement.textContent = "";
+      let i = 0;
+      typing = true;
+
+      function typeChar() {
+        if (i < text.length) {
+          dialogElement.textContent += text.charAt(i);
+          i++;
+          typingTimeout = setTimeout(typeChar, 30); //text speed
+        } else {
+          typing = false;
+        }
+      }
+
+      clearTimeout(typingTimeout);
+      typeChar();
+    }
+
+    function nextDialog() {
+      if (typing) {
+        clearTimeout(typingTimeout);
+        const current = dialogs[currentIndex];
+        document.getElementById("dialog-text").textContent = current.text ?? "";
+        typing = false;
+        document.getElementById("btnNext").disabled = false;
+        return;
+      }
+
+      const currentDialog = dialogs[currentIndex];
+
+      if (currentDialog.nextt && currentDialog.nextt.url) {
+        window.location.href = currentDialog.nextt.url;
+        return;
+      }
+
+      if (currentIndex < dialogs.length - 1) {
+        currentIndex++;
+        updateDialog();
+      }
+    }
+
+    function prevDialog() {
+      const currentDialog = dialogs[currentIndex];
+
+      if (currentDialog.backk) {
+        if (currentDialog.backk.url) {
+          window.location.href = currentDialog.backk.url;
+          return;
+        } else if (typeof currentDialog.backk.goto === "number") {
+          currentIndex = currentDialog.backk.goto;
+          updateDialog();
+          return;
+        }
+      }
+
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateDialog();
+      }
+    }
+    updateDialog();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+  }
+  
+  .container {
+    text-align: center;
+  }
+  
+  .you-died {
+    font-size: 6rem;
+    color: #a10000;
+    text-shadow: 0 0 20px #ff0000, 0 0 40px #a10000;
+    animation: fadeIn 2s ease-out;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+  }
+  
+  button {
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    background-color: #222;
+    color: white;
+    border: 2px solid #a10000;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+  
+  button:hover {
+    background-color: #400000;
+    transform: scale(1.05);
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>You Died</title>
+  <link rel="stylesheet" href="CSS/gameoverstyle.css">
+</head>
+<body>
+  <div class="container">
+    <div class="you-died">YOU DIED</div>
+    <button onclick="restartGame()">Restart</button>
+  </div>
+
+  <script>
+    function restartGame() {
+      let query = [];
+      const params = new URLSearchParams(window.location.search);
+      const chap = params.get("diedChap");
+      const unlockFire = params.get("unlockFire");
+      const unlockPoison = params.get("unlockPoison");
+      const unlockLight = params.get("unlockLight");
+      const unlockSTSS = params.get("unlockSTSS");
+      const unlockPotion = params.get("unlockPotion");
+      const unlockDarkElixir = params.get("unlockDarkElixir");
+      const unlockSelfHeal = params.get("unlockSelfHeal");
+      const unlockWhiteGem = params.get("unlockWhiteGem");
+
+      if (unlockFire === "Yes") {
+        query.push("unlockFire=Yes");
+      }
+
+      if (unlockPoison === "Yes") {
+        query.push("unlockPoison=Yes");
+      }
+
+      if (unlockLight === "Yes") {
+        query.push("unlockLight=Yes");
+      }
+
+      if (unlockSTSS === "Yes") {
+        query.push("unlockSTSS=Yes");
+      }
+
+      if (unlockPotion === "Yes") {
+        query.push("unlockPotion=Yes");
+      }
+
+      if (unlockDarkElixir === "Yes") {
+        query.push("unlockDarkElixir=Yes");
+      }
+
+      if (unlockSelfHeal === "Yes") {
+        query.push("unlockSelfHeal=Yes");
+      }
+
+      if (unlockWhiteGem === "Yes") {
+        query.push("unlockWhiteGem=Yes");
+      }
+
+      if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockPoison === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockDarkElixir === "Yes"&& unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockSTSS === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPotion === "Yes" && unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockSTSS === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPotion === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockPotion === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockSTSS === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockPoison === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockSTSS === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPotion === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockDarkElixir === "Yes" && unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`; //End of self heal
+      } else  if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockPoison === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockSTSS === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPotion === "Yes" && unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockSTSS === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPotion === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockPotion === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockSTSS === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockPoison === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockSTSS === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPotion === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockDarkElixir === "Yes" && unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`; // end of white gem
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockPoison === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPotion === "Yes" && unlockDarkElixir === "Yes") { // end dark elixir
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPoison === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockLight === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockSTSS === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes" && unlockPotion === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockSTSS === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes" && unlockPotion === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockSTSS === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes" && unlockPoison === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockFire === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPoison === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockLight === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockSTSS === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockPotion === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockDarkElixir === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockSelfHeal === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else if (unlockWhiteGem === "Yes") {
+        window.location.href = `${chap}?${query.join("&")}`;
+      } else {
+        window.location.href = `${chap}?${query.join("&")}`;
+      }
+      }
+
+       // Or redirect to your game pag
+  </script>
+</body>
+</html>

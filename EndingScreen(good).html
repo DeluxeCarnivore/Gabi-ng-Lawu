@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The End</title>
+  <link rel="stylesheet" href="CSS/EndingScreen.css">
+</head>
+<body>
+  <div class="background" style="background-image: url('/imgs/Lakan/lakan.png');"></div>
+
+  <h1>THE END</h1>
+  <p class="ending">Good Ending</p>
+  <p id="sub" class="ending">...</p>
+  <button onclick="restartPage()">Restart the chapter?</button>
+  <button onclick="location.href='index.html'">To Title Screen</button>
+  <script>
+        function getInfo() {
+      const txt = document.getElementById("sub");
+      const params = new URLSearchParams(window.location.search);
+      const sub = params.get("sub");
+      const chap = params.get("chap")
+
+      if (sub) {
+        txt.textContent = sub;
+      }
+    }
+
+    function restartPage() {
+      href.location = `url(${chap})`
+    }
+    getInfo()
+  </script>
+</body>
+</html>

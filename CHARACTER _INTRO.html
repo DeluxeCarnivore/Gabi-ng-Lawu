@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Character Introduction</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="intro-container" id="intro">
+    <div class="character-card">
+      <h2>???</h2>
+      <p class="title">Mysterious Stranger</p>
+      <p class="description">"So... we finally meet, hero."</p>
+    </div>
+  </div>
+
+  <button onclick="showIntro()">Meet Character</button>
+
+  <script>
+    function showIntro() {
+      document.getElementById('intro').classList.add('show');
+    }
+  </script>
+</body>
+</html>

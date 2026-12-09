@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 4: Kapampangans’ Moonlight’s Fate</title>
+  <link rel="stylesheet" type="text/css" href="CSS/notSingleDia.css">
+
+</head>
+
+<body>
+  <div id="scene">
+    <div id="background"></div>
+    <img id="character-left" class="character" src="" alt="Left Character" style="display: none;">
+    <img id="character-right" class="character" src="" alt="Right Character" style="display: none;">
+
+    <div id="option-buttons"></div>
+
+    <div id="dialog-box">
+      <div id="name-tag">...</div>
+      <div id="dialog-text">...</div>
+
+      <div id="buttons">
+        <button id="btnBack" onclick="prevDialog()">Back</button>
+        <button id="btnNext" onclick="nextDialog()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dialogs = [
+      {
+        speaker: "...",
+        text: " Your injuries have worsened. And The fight didn't seem to be close on ending yet.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworriedfl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+            {
+        speaker: "...",
+        text: " Your vision blurs. Pain throbs through every inch of your body, each breath heavier than the last. The taste of iron sits on your tongue. But you stay standing.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworriedfl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+                  {
+        speaker: "...",
+        text: " The Lawu snarls, muscles tightening like drawn wire. Then— It charges. Is this it?",
+        leftCharacter: "imgs/Alaya/alaya-notspeakangry.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Alaya",
+        text: null,
+        leftCharacter: "imgs/Alaya/alaya-notspeakangry-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        option1: { text: "Slice off the Lawu’s tongue-like mouth.", goto: 5 },
+        option2: { text: "Slice one the Lawu’s wings.", goto: 6 },
+        option3: { text: "Try to flee", goto: 8 },
+        nextt: { url: null },
+        backk: { url: null },
+        showHideBtnNext: "show"
+      },
+            {
+        speaker: "Alaya",
+        text: null,
+        leftCharacter: "imgs/Alaya/alaya-notspeakangry-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        option1: { text: "Pour the dark elixir onto your balisong.", goto: 9 },
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: " You lunge with all your might, blade aiming for the grotesque appendage. But it’s faster. The tongue lashes out, wraps around you like a whip, and yanks you into its gaping maw. Darkness swallows you whole.",
+        leftCharacter: "imgs/Alaya/alaya-speakworry-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        gameover: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "...",
+        text: " You charge forward, piercing its slick, thrashing tongue. The Lawu lets out a guttural screech and recoils — but only for a moment.",
+        leftCharacter: "imgs/Alaya/alaya-speakangry-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "...",
+        text: " With a violent flick, the tongue slams into you, hurling your body like a ragdoll. You crash hard. Your wounds tear open deeper.",
+        leftCharacter: "imgs/Alaya/alaya-speakworried-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        done: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none",
+        isInjured: "Yes"
+      },
+      {
+        speaker: "...",
+        text: " You turn and run — or try to. But your legs betray you, heavy and bloodied. The Lawu is already upon you. It used it claw to slice you to bits.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakangry-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        gameover: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      },
+            {
+        speaker: "...",
+        text: " With trembling hands, you uncork the vial. The dark elixir hisses as it touches steel, and your balisong shudders- reshaping, reforging- until it becomes a triple-edged, obsidian-like traditional machete. It hums with power.",
+        leftCharacter: "imgs/Alaya/handExtend/alaya-speakworried-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        showHideBtnBack: "none"
+      },
+                  {
+        speaker: "...",
+        text: " You sprint forward, ignoring the pain, blade raised. With a roar, you jumped toward the Lawu and drived your blade toward the Lawu’s chest- toward its heart.",
+        leftCharacter: "imgs/Alaya/handExtend/alaya-speakangry-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        
+      },
+                        {
+        speaker: "...",
+        text: " The blade bites deep. Not enough to end it, but enough to make it stagger. The Lawu lets out a wounded howl, dark blood pouring from its wound. Its body trembles, weakened- its strength no longer absolute.",
+        leftCharacter: "imgs/Alaya/alaya-speakangry-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        done: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none",
+        usedElixir: "Yes"
+      }
+    ];
+
+    let currentIndex = 0;
+    let typing = false;
+    let typingTimeout;
+
+    function updateDialog() {
+      const current = dialogs[currentIndex];
+
+      document.getElementById("name-tag").textContent = current.speaker ?? "";
+      typeText(current.text ?? "");
+
+      const leftImg = document.getElementById("character-left");
+      const rightImg = document.getElementById("character-right");
+      const bg = document.getElementById("background");
+
+      // Update background
+      bg.style.backgroundImage = current.background ? `url('${current.background}')` : "none";
+
+      // Left character
+      if (current.leftCharacter) {
+        leftImg.src = current.leftCharacter;
+        leftImg.style.display = "block";
+      } else {
+        leftImg.style.display = "none";
+      }
+
+      // Right character
+      if (current.rightCharacter) {
+        rightImg.src = current.rightCharacter;
+        rightImg.style.display = "block";
+      } else {
+        rightImg.style.display = "none";
+      }
+
+      // Dim logic
+      if (current.speaker && current.leftCharacter && current.speaker === getNameFromPath(current.leftCharacter)) {
+        leftImg.classList.remove("dim");
+        rightImg.classList.add("dim");
+      } else if (current.speaker && current.rightCharacter && current.speaker === getNameFromPath(current.rightCharacter)) {
+        rightImg.classList.remove("dim");
+        leftImg.classList.add("dim");
+      } else {
+        leftImg.classList.remove("dim");
+        rightImg.classList.remove("dim");
+      }
+
+      const optionBox = document.getElementById("option-buttons");
+      const nextBtn = document.getElementById("btnNext");
+      const backBtn = document.getElementById("btnBack");
+      optionBox.innerHTML = "";
+
+      if (current.option1 || current.option2 || current.option3) {
+        optionBox.style.display = "flex";
+        nextBtn.style.display = "none";
+        document.getElementById("dialog-text").textContent = "";
+
+        ["option1", "option2", "option3"].forEach(key => {
+          if (current[key]) {
+            const btn = document.createElement("div");
+            btn.className = "option";
+            btn.textContent = current[key].text;
+
+            btn.onclick = () => {
+              if (current[key].url) {
+                window.location.href = current[key].url;
+              } else if (typeof current[key].goto === "number") {
+                currentIndex = current[key].goto;
+                optionBox.style.display = "none";
+                nextBtn.style.display = "inline-block";
+                updateDialog();
+              }
+            };
+
+            optionBox.appendChild(btn);
+          }
+        });
+      } else {
+        optionBox.style.display = "none";
+        nextBtn.style.display = "inline-block";
+      }
+
+      if (current.showHideBtnNext === "show") {
+        nextBtn.style.display = "inline-block";
+      }
+
+      if (current.showHideBtnNext === "none" && current.showHideBtnBack === "none") {
+        nextBtn.style.display = "none";
+        backBtn.style.display = "none";
+      } else if (current.showHideBtnBack === "none") {
+        backBtn.style.display = "none";
+      }
+
+      if (current.done === "Yes") {
+        let query = [];
+
+        const params = new URLSearchParams(window.location.search);
+        const unlockFire = params.get("unlockFire");
+        const unlockPoison = params.get("unlockPoison");
+        const unlockLight = params.get("unlockLight");
+        const unlockSTSS = params.get("unlockSTSS");
+        const unlockPotion = params.get("unlockPotion");
+        const unlockDarkElixir = params.get("unlockDarkElixir");
+        const unlockSelfHeal = params.get("unlockSelfHeal");
+        const unlockWhiteGem = params.get("unlockWhiteGem");
+
+        if (unlockFire === "Yes") {
+          query.push("unlockFire=Yes");
+        }
+
+        if (unlockPoison === "Yes") {
+          query.push("unlockPoison=Yes");
+        }
+
+        if (unlockLight === "Yes") {
+          query.push("unlockLight=Yes");
+        }
+
+        if (unlockSTSS === "Yes") {
+          query.push("unlockSTSS=Yes");
+        }
+
+        if (unlockPotion === "Yes") {
+          query.push("unlockPotion=Yes");
+        }
+
+        if (unlockDarkElixir === "Yes") {
+          query.push("unlockDarkElixir=Yes");
+        }
+
+        if (unlockSelfHeal === "Yes") {
+          query.push("unlockSelfHeal=Yes");
+        }
+
+        if (unlockWhiteGem === "Yes") {
+          query.push("unlockWhiteGem=Yes");
+        }
+
+        if (current.isInjured === "Yes") {
+          query.push("isInjured=Yes");
+        }
+
+        if (current.usedElixir === "Yes") {
+          query.push("usedElixir=Yes");
+        }
+
+        if (unlockWhiteGem === "Yes" && current.usedElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4.4RouteB.html?${query.join("&")}`;
+          }, 6000)
+        } else if (current.usedElixir === "Yes" && unlockSelfHeal === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4.4RouteA.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockWhiteGem === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4.4RouteC.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockSelfHeal === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4.4RouteD.html?${query.join("&")}`;
+          }, 6000)
+        } else if (current.usedElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4.4RouteE.html?${query.join("&")}`;
+          }, 6000)
+        }
+      }
+
+      if (current.gameover === "Yes") {
+        let query = [];
+
+        const params = new URLSearchParams(window.location.search);
+        const unlockFire = params.get("unlockFire");
+        const unlockPoison = params.get("unlockPoison");
+        const unlockLight = params.get("unlockLight");
+        const unlockSTSS = params.get("unlockSTSS");
+        const unlockPotion = params.get("unlockPotion");
+        const unlockDarkElixir = params.get("unlockDarkElixir");
+        const unlockSelfHeal = params.get("unlockSelfHeal");
+        const unlockWhiteGem = params.get("unlockWhiteGem");
+
+        query.push("diedChap=Chapter4.2.html");
+
+        if (unlockFire === "Yes") {
+          query.push("unlockFire=Yes");
+        }
+
+        if (unlockPoison === "Yes") {
+          query.push("unlockPoison=Yes");
+        }
+
+        if (unlockLight === "Yes") {
+          query.push("unlockLight=Yes");
+        }
+
+        if (unlockSTSS === "Yes") {
+          query.push("unlockSTSS=Yes");
+        }
+
+        if (unlockPotion === "Yes") {
+          query.push("unlockPotion=Yes");
+        }
+
+        if (unlockDarkElixir === "Yes") {
+          query.push("unlockDarkElixir=Yes");
+        }
+
+        if (unlockSelfHeal === "Yes") {
+          query.push("unlockSelfHeal=Yes");
+        }
+
+        if (unlockWhiteGem === "Yes") {
+          query.push("unlockWhiteGem=Yes");
+        }
+
+        setTimeout(() => {
+          window.location.href = `gameover.html?${query.join("&")}`;
+        }, 6000)
+      }
+    }
+
+
+
+      function getNameFromPath(path) {
+        return path ? path.replace(/\.[^/.]+$/, "").split("/").pop().replace(/_/g, " ") : "";
+      }
+
+      function typeText(text) {
+        const dialogElement = document.getElementById("dialog-text");
+        dialogElement.textContent = "";
+        let i = 0;
+        typing = true;
+
+        function typeChar() {
+          if (i < text.length) {
+            dialogElement.textContent += text.charAt(i);
+            i++;
+            typingTimeout = setTimeout(typeChar, 20); //text speed
+          } else {
+            typing = false;
+          }
+        }
+
+        clearTimeout(typingTimeout);
+        typeChar();
+      }
+
+      function nextDialog() {
+        if (typing) {
+          clearTimeout(typingTimeout);
+          const current = dialogs[currentIndex];
+          document.getElementById("dialog-text").textContent = current.text ?? "";
+          typing = false;
+          document.getElementById("btnNext").disabled = false;
+          return;
+        }
+
+        const currentDialog = dialogs[currentIndex];
+
+        if (currentDialog.nextt && currentDialog.nextt.url) {
+          window.location.href = currentDialog.nextt.url;
+          return;
+        }
+
+        if (currentIndex < dialogs.length - 1) {
+          currentIndex++;
+          updateDialog();
+        }
+      }
+
+      function prevDialog() {
+        const currentDialog = dialogs[currentIndex];
+
+        if (currentDialog.backk) {
+          if (currentDialog.backk.url) {
+            window.location.href = currentDialog.backk.url;
+            return;
+          } else if (typeof currentDialog.backk.goto === "number") {
+            currentIndex = currentDialog.backk.goto;
+            updateDialog();
+            return;
+          }
+        }
+
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateDialog();
+        }
+      }
+      updateDialog();
+  </script>
+</body>
+
+</html>

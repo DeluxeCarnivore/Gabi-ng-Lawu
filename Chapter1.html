@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 1: Accept the Prophecy or Face the Consequence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" type="text/css" href="CSS/singlePersonDia.css">
+
+</head>
+
+<body>
+  <div id="scene">
+
+    <div id="background"></div>
+    <img id="character" alt="Character" style="display: none;">
+
+    <div id="option-buttons"></div>
+
+    <div class="intro-container hidden" id="intro">
+      <div class="character-card">
+        <img id="charArt" alt="Alaya">
+        <h2 id="charName">...</h2>
+        <p id="charTitle" class="title">...</p>
+        <p id="desc" class="description">...</p>
+        <button onclick="hideIntro()">Close</button>
+      </div>
+    </div>
+
+
+<div id="cgOverlay" class="cg-overlay hidden">
+  <div class="cg-content">
+    <img id="cgHolder" alt="Dragon CG" />
+    <button id="closeCG">Close</button>
+  </div>
+</div>
+
+
+    <div id="dialog-box">
+      <div id="tag">...</div>
+      <div id="dialog-text">...</div>
+      <div id="button-container">
+        <button id="btnBack" onclick="prevDialog()">Back</button>
+        <button id="btnNext" onclick="nextDialog()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dialogs = [
+      {
+        nTag: "Alaya",
+        text: "Huh?...",
+        image: "imgs/Alaya/alaya-speakworried-fl.png",
+        background: "imgs/bgimg/forest.png",
+        charIntro: "Yes",
+        charArtPath: "imgs/Alaya/AlayaFullBody/alaya-fullbody.png",
+        charNameset: "Alaya",
+        charDescset: "Born of fire and forged by fate, Alaya was not just a warrior — she was the hope that rose when all else fell. The chosen one.",
+        charTitleset: "The Heroine"
+      },
+      {
+        nTag: "Alaya",
+        text: null,
+        image: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        background: "imgs/bgimg/forest.png",
+        option1: { text: "Who am I?", goto: 2 },
+        option2: { text: "Where am I?", goto: 2 },
+        option3: { text: "What am I seeing?", goto: 2 },
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        nTag: "...",
+        text: "Flashing of everyone surrounding beside her looking at something….a dragon…that just ate the moon...",
+        image: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        showCG: "Yes",
+        cgPath: "imgs/Lawu/lawu.jpg",
+      },
+      {
+        nTag: "...",
+        text: "Alaya wakes up and gets up from her bed and pants…it’s the usual dreams that she’s been having...",
+        image: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: "chapter1.1.html" },
+        backk: { url: null }
+      }
+    ];
+
+    let currentIndex = 0;
+    let typing = false;
+    let typingTimeout;
+
+    function updateDialog() {
+      const current = dialogs[currentIndex];
+      const bg = document.getElementById("background");
+      const characterImg = document.getElementById("character");
+      const tag = document.getElementById("tag");
+      const dialogText = document.getElementById("dialog-text");
+      const optionBox = document.getElementById("option-buttons");
+      const nextBtn = document.getElementById("btnNext");
+
+      // Background
+      bg.style.backgroundImage = current.background ? `url('${current.background}')` : "none";
+
+      // Character image
+      if (current.image) {
+        characterImg.src = current.image;
+        characterImg.style.display = "block";
+      } else {
+        characterImg.style.display = "none";
+      }
+
+      // Tag and clear dialog
+      tag.textContent = current.nTag ?? "";
+      dialogText.textContent = "";
+
+      // Options
+      optionBox.innerHTML = "";
+
+      if (current.option1 || current.option2 || current.option3) {
+        optionBox.style.display = "flex";
+        nextBtn.style.display = "none";
+
+        ["option1", "option2", "option3"].forEach(key => {
+          if (current[key]) {
+            const btn = document.createElement("div");
+            btn.className = "option";
+            btn.textContent = current[key].text;
+            btn.onclick = () => {
+              if (current[key].url) {
+                window.location.href = current[key].url;
+              } else if (typeof current[key].goto === "number") {
+                currentIndex = current[key].goto;
+                optionBox.style.display = "none";
+                nextBtn.style.display = "inline-block";
+                updateDialog();
+              }
+            };
+            optionBox.appendChild(btn);
+          }
+        });
+      } else {
+        optionBox.style.display = "none";
+        nextBtn.style.display = "inline-block";
+        typeText(current.text ?? "");
+      }
+ 
+const getContainer = document.getElementById("intro");
+const charTitle = document.getElementById("charTitle");
+const charArt = document.getElementById("charArt");
+const charName = document.getElementById("charName");
+const charDesc = document.getElementById("desc");
+
+if (current.charIntro === "Yes") {
+  charTitle.textContent = current.charTitleset ?? "";
+  charArt.src = current.charArtPath ?? "";
+  charName.textContent = current.charNameset ?? "";
+  charDesc.textContent = current.charDescset ?? "";
+  
+     setTimeout(() => {
+    showIntro();
+  }, 1000)
+  
+} else {
+  getContainer.classList.remove('show', 'hide');
+}
+
+const getCGPath = document.getElementById("cgHolder");
+if (current.showCG === "Yes") {
+  getCGPath.src = current.cgPath ?? "";
+
+  setTimeout(() => {
+    showCG();
+  }, 3000)
+}
+
+    }
+
+    function showIntro() {
+      document.getElementById('intro').classList.add('show');
+    }
+
+    function hideIntro() {
+      document.getElementById('intro').classList.add('hide');
+    }
+
+    function showCG() {
+  document.getElementById("cgOverlay").classList.add("show");
+}
+
+document.getElementById("closeCG").addEventListener("click", function () {
+  document.getElementById("cgOverlay").classList.remove("show");
+});
+
+
+    function typeText(text) {
+      const dialogElement = document.getElementById("dialog-text");
+      dialogElement.textContent = "";
+      let i = 0;
+      typing = true;
+
+      function typeChar() {
+        if (i < text.length) {
+          dialogElement.textContent += text.charAt(i);
+          i++;
+          typingTimeout = setTimeout(typeChar, 30); // typing speed
+        } else {
+          typing = false;
+        }
+      }
+
+      clearTimeout(typingTimeout);
+      typeChar();
+    }
+
+    function nextDialog() {
+      const dialogElement = document.getElementById("dialog-text");
+      const current = dialogs[currentIndex];
+
+      if (typing) {
+        clearTimeout(typingTimeout);
+        dialogElement.textContent = current.text ?? "";
+        typing = false;
+        document.getElementById("btnNext").disabled = false;
+        return;
+      }
+
+      if (current.nextt && current.nextt.url) {
+        window.location.href = current.nextt.url;
+        return;
+      }
+
+      if (currentIndex < dialogs.length - 1) {
+        currentIndex++;
+        updateDialog();
+      }
+    }
+    function prevDialog() {
+      const currentDialog = dialogs[currentIndex];
+
+      if (currentDialog.backk) {
+        if (currentDialog.backk.url) {
+          window.location.href = currentDialog.backk.url;
+          return;
+        } else if (typeof currentDialog.backk.goto === "number") {
+          currentIndex = currentDialog.backk.goto;
+          updateDialog();
+          return;
+        }
+      }
+
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateDialog();
+      }
+    }
+    updateDialog();
+  </script>
+
+
+</body>
+
+</html>

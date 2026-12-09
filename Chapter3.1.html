@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3: From the Dark and the Light</title>
+  <link rel="stylesheet" type="text/css" href="CSS/notSingleDia.css">
+
+</head>
+
+<body>
+  <div id="scene">
+    <div id="background"></div>
+    <img id="character-left" class="character" src="" alt="Left Character" style="display: none;">
+    <img id="character-right" class="character" src="" alt="Right Character" style="display: none;">
+
+    <div id="option-buttons"></div>
+
+        <div class="intro-container hidden" id="intro">
+      <div class="character-card">
+        <img id="charArt" alt="Alaya">
+        <h2 id="charName">...</h2>
+        <p id="charTitle" class="title">...</p>
+        <p id="desc" class="description">...</p>
+        <button onclick="hideIntro()">Close</button>
+      </div>
+    </div>
+
+    <div id="dialog-box">
+      <div id="name-tag">...</div>
+      <div id="dialog-text">...</div>
+
+      <div id="buttons">
+        <button id="btnBack" onclick="prevDialog()">Back</button>
+        <button id="btnNext" onclick="nextDialog()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dialogs = [
+      {
+        speaker: "...",
+        text: "After defeating Nubla, Alaya continued walking towards the exit of the forest and then heard someone singing beautifully. She went to ivestigate who it was and then saw a beautiful white Diwata singing by the river.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "She went to ivestigate who it was and then saw a beautiful white Diwata singing by the river. As she took a closer look, the Diwata looked at her and giggled like a child would.",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal1-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "???",
+        text: "Greetings there, human. I am Dalit, the pure guardian protecting this river. I heard that you’re on your way to defeat the Lawu.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        charIntro: "Yes",
+        charArtPath: "imgs/Dalit/DalitArt.png",
+        charNameset: "Dalit",
+        charDescset: "Born from the first breath of the morning mist and the silent song of the stars, Dalit emerged as the guardian of purity and light.",
+        charTitleset: "The White Diwata"
+      },
+      {
+        speaker: "Alaya",
+        text: "Wait, how did you know?",
+        leftCharacter: "imgs/Alaya/alaya-speakworried-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Dalit",
+        text: "Never mind that. I might have something for you that can enhance your weapon and I'm someone who happens to like riddles. So, I'll ougth to have you answer this little riddle of mine.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Alaya",
+        text: null,
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        option1: { text: "Decline and be on your way.", goto: 6 },
+        option2: { text: "Offer a White Lotus.", goto: 9 },
+        option3: { text: "Answer the riddle.", goto: 20 },
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Alaya",
+        text: "I appreciate your offer but I must be on my way, my people needs me.",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal5-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "Dalit",
+        text: "Hmph! How stupid. *SCREEEEEEEEEEEEEEEEEEECH*",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "Dalit felt so upset she started shouting so loud, Alaya’s ears and eyes started bleeding and collapsed.",
+        leftCharacter: null,
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        gameover: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "Alaya",
+        text: "My apu told me that your kind loves white lotuses. So I'd like to offer this to you.",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null, goto: 5 },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "...",
+        text: "You grabbed a magical White Lotus from your pouch and gave it to Dalit.",
+        leftCharacter: "imgs/Alaya/handExtend/alaya-speakworried-fl.png",
+        rightCharacter: "imgs/Dalit/dalitWhiteLotus.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "Dalit squeaked in excitement and giggled.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "Dalit",
+        text: "Oh my! I have been wanting this for so long! Thank you, human. I’ll ought to give you something even better.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "Dalit then leaned in and kissed Alaya’s forehead.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "*You have gained the ability to self-heal*",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        
+      },
+      {
+        speaker: "Dalit",
+        text: "Hehe~ From now on, with my blessing, you don’t have to worry about being hurt anymore!",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: "Thank you! Your blessing will be of great help with my upcoming battle with the Lawu.",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal4-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Dalit",
+        text: "Haha! You’re welcome. Now run along now, you have a gigantic lizard to defeat.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal1-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: "Right! Goodbye then, Lady Dalit",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal5-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Dalit",
+        text: "Goodbye, dear friend! Come back anytime! Hehe...Hahaha!",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        done: "Yes",
+        unlockSelfHeal: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "Alaya",
+        text: "I feel confident. I'd like to answer your riddle.",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal3-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null, goto: 5 },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "Dalit",
+        text: "One fills his heart, one feeds his flame. One whispers love, one shouts his name. He chases both, but can’t hold two— Which one, in truth, means more to you?",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Dalit",
+        text: " The answer?",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        option1: { text: "Love.", goto: 23 },
+        option2: { text: "Admiration.", goto: 31 },
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: "Love. The answer is Love.",
+        leftCharacter: "imgs/Alaya/alaya-speakworried1-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        showHideBtnBack: "none"
+      },
+      {
+        speaker: "Dalit",
+        text: "Lovely. Not just the love you carry for your husband… but the kind that burns for your people, too. It’s a heavy burden, but here—take this. You’ll need it.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Dalit/dalitGiveWhiteGem.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null }
+      },
+      {
+        speaker: "...",
+        text: "*White Gem Acquired!*",
+        leftCharacter: "imgs/Alaya/handExtend/alaya-speaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Dalit",
+        text: "If your weapon is not strong enough to harm the Lawu, throw that into the ground and it shall grant you a weapon made by yours truly hehe~",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Dalit",
+        text: "That baby will definitely able to cut that overgrown lizard up. But only throw the gem when you need it most.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal2-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: "I can't thank you enough for this...",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal2-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Dalit",
+        text: "No need for thanks. It is your reward for answering my riddle after all. Now go and defeat the Lawu with my masterpiece.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal2-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+      {
+        speaker: "Alaya",
+        text: "AFter giving her thanks. Alaya then continued onwards to the exit of the forest.",
+        leftCharacter: "imgs/Alaya/alaya-notspeaknormal-fl.png",
+        rightCharacter: null,
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        unlockWhiteGem: "Yes",
+        done: "Yes",
+        showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      },
+                  {
+        speaker: "Alaya",
+        text: "Admiration. Admiration is my answer.",
+        leftCharacter: "imgs/Alaya/alaya-speaknormal2-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        showHideBtnBack: "none"
+      },
+                        {
+        speaker: "Dalit",
+        text: "Admiration, hmm? So, the cheers of the crowd matter more to you than the quiet needs of those who love you? How... disappointingly vain.",
+        leftCharacter: "imgs/Alaya/alaya-notspeakworried-fl.png",
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+      },
+                              {
+        speaker: "Dalit",
+        text: "Dalit then used her Healing magic on Alaya until her body overloaded and popped like a baloon. Her innards splattered everywhere painting the forest red.",
+        leftCharacter: null,
+        rightCharacter: "imgs/Dalit/DalitArt.png",
+        background: "imgs/bgimg/forest.png",
+        nextt: { url: null },
+        backk: { url: null },
+        gameover: "Yes",
+          showHideBtnNext: "none",
+        showHideBtnBack: "none"
+      },
+    ];
+
+    let currentIndex = 0;
+    let typing = false;
+    let typingTimeout;
+
+
+    function updateDialog() {
+      const current = dialogs[currentIndex];
+
+      document.getElementById("name-tag").textContent = current.speaker ?? "";
+      typeText(current.text ?? "");
+
+      const leftImg = document.getElementById("character-left");
+      const rightImg = document.getElementById("character-right");
+      const bg = document.getElementById("background");
+
+      // Update background
+      bg.style.backgroundImage = current.background ? `url('${current.background}')` : "none";
+
+      // Left character
+      if (current.leftCharacter) {
+        leftImg.src = current.leftCharacter;
+        leftImg.style.display = "block";
+      } else {
+        leftImg.style.display = "none";
+      }
+
+      // Right character
+      if (current.rightCharacter) {
+        rightImg.src = current.rightCharacter;
+        rightImg.style.display = "block";
+      } else {
+        rightImg.style.display = "none";
+      }
+
+      // Dim logic
+      if (current.speaker && current.leftCharacter && current.speaker === getNameFromPath(current.leftCharacter)) {
+        leftImg.classList.remove("dim");
+        rightImg.classList.add("dim");
+      } else if (current.speaker && current.rightCharacter && current.speaker === getNameFromPath(current.rightCharacter)) {
+        rightImg.classList.remove("dim");
+        leftImg.classList.add("dim");
+      } else {
+        leftImg.classList.remove("dim");
+        rightImg.classList.remove("dim");
+      }
+
+      const optionBox = document.getElementById("option-buttons");
+      const nextBtn = document.getElementById("btnNext");
+      const backBtn = document.getElementById("btnBack");
+      optionBox.innerHTML = "";
+
+      if (current.option1 || current.option2 || current.option3) {
+        optionBox.style.display = "flex";
+        nextBtn.style.display = "none";
+        document.getElementById("dialog-text").textContent = "";
+
+        ["option1", "option2", "option3"].forEach(key => {
+          if (current[key]) {
+            const btn = document.createElement("div");
+            btn.className = "option";
+            btn.textContent = current[key].text;
+
+            btn.onclick = () => {
+              if (current[key].url) {
+                window.location.href = current[key].url;
+              } else if (typeof current[key].goto === "number") {
+                currentIndex = current[key].goto;
+                optionBox.style.display = "none";
+                nextBtn.style.display = "inline-block";
+                updateDialog();
+              }
+            };
+
+            optionBox.appendChild(btn);
+          }
+        });
+      } else {
+        optionBox.style.display = "none";
+        nextBtn.style.display = "inline-block";
+      }
+
+      const getContainer = document.getElementById("intro");
+const charTitle = document.getElementById("charTitle");
+const charArt = document.getElementById("charArt");
+const charName = document.getElementById("charName");
+const charDesc = document.getElementById("desc");
+
+if (current.charIntro === "Yes") {
+  charTitle.textContent = current.charTitleset ?? "";
+  charArt.src = current.charArtPath ?? "";
+  charName.textContent = current.charNameset ?? "";
+  charDesc.textContent = current.charDescset ?? "";
+  
+     setTimeout(() => {
+    showIntro();
+  }, 1000)
+  
+} else {
+  getContainer.classList.remove('show', 'hide');
+}
+
+            if (current.showHideBtnNext === "none" && current.showHideBtnBack === "none") {
+        nextBtn.style.display = "none";
+        backBtn.style.display = "none";
+      } else if (current.showHideBtnNext === "none") {
+        nextBtn.style.display = "none";
+      } else if (current.showHideBtnBack === "none") {
+        backBtn.style.display = "none";
+      } else if (current.showHideBtnBack !== "none") {
+        backBtn.style.display = "inline-block";
+      } 
+
+      if (current.done === "Yes") {
+        let query = [];
+
+        const params = new URLSearchParams(window.location.search);
+        const unlockFire = params.get("unlockFire");
+        const unlockPoison = params.get("unlockPoison");
+        const unlockLight = params.get("unlockLight");
+        const unlockSTSS = params.get("unlockSTSS");
+        const unlockPotion = params.get("unlockPotion");
+        const unlockDarkElixir = params.get("unlockDarkElixir");
+
+        if (unlockPotion === "Yes") {
+          query.push("unlockPotion=Yes");
+        }
+
+        if (unlockLight === "Yes") {
+          query.push("unlockLight=Yes");
+        }
+
+        if (unlockSTSS === "Yes") {
+          query.push("unlockSTSS=Yes");
+        }
+
+        if (unlockFire === "Yes") {
+          query.push("unlockFire=Yes");
+        }
+
+        if (unlockPoison === "Yes") {
+          query.push("unlockPoison=Yes");
+        }
+
+        if (unlockDarkElixir === "Yes") {
+          query.push("unlockDarkElixir=Yes");
+        }
+
+        if (current.unlockSelfHeal === "Yes") {
+          query.push("unlockSelfHeal=Yes");
+        }
+
+        if (current.unlockWhiteGem === "Yes") {
+          query.push("unlockWhiteGem=Yes");
+        }
+
+        if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockPoison === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockLight === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockLight === "Yes" && unlockPoison === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockPoison === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockLight === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockPoison === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockLight === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockSTSS === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes" && unlockPotion === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockPoison === "Yes" && unlockSTSS === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockPoison === "Yes" && unlockPotion === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockLight === "Yes" && unlockSTSS === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockLight === "Yes" && unlockPoison === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockFire === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockPoison === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockLight === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockSTSS === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockPotion === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        } else if (unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `Chapter4_Title.html?${query.join("&")}`;
+          }, 3000)
+        }
+      }
+
+      if (current.gameover === "Yes") {
+        let query = [];
+
+        const params = new URLSearchParams(window.location.search);
+        const unlockFire = params.get("unlockFire");
+        const unlockPoison = params.get("unlockPoison");
+        const unlockLight = params.get("unlockLight");
+        const unlockSTSS = params.get("unlockSTSS");
+        const unlockPotion = params.get("unlockPotion");
+        const unlockDarkElixir = params.get("unlockDarkElixir");
+
+         query.push("diedChap=Chapter3.1.html");
+
+        if (unlockPotion === "Yes") {
+          query.push("unlockPotion=Yes");
+        }
+
+        if (unlockLight === "Yes") {
+          query.push("unlockLight=Yes");
+        }
+
+        if (unlockSTSS === "Yes") {
+          query.push("unlockSTSS=Yes");
+        }
+
+        if (unlockFire === "Yes") {
+          query.push("unlockFire=Yes");
+        }
+
+        if (unlockPoison === "Yes") {
+          query.push("unlockPoison=Yes");
+        }
+
+        if (unlockDarkElixir === "Yes") {
+          query.push("unlockDarkElixir=Yes");
+        }
+
+        if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockPoison === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockPoison === "Yes" && unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockLight === "Yes" && unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockLight === "Yes" && unlockPoison === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockPoison === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockLight === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockSTSS === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockPotion === "Yes" && unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockPoison === "Yes" && unlockSTSS === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockLight === "Yes" && unlockPotion === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockPoison === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockLight === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockSTSS === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes" && unlockPotion === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockPoison === "Yes" && unlockSTSS === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockPoison === "Yes" && unlockPotion === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockLight === "Yes" && unlockSTSS === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockLight === "Yes" && unlockPoison === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockFire === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockPoison === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockLight === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockSTSS === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockPotion === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else if (unlockDarkElixir === "Yes") {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        } else {
+          setTimeout(() => {
+            window.location.href = `gameover.html?${query.join("&")}`;
+          }, 6000)
+        }
+      }
+
+    }
+
+    function showIntro() {
+      document.getElementById('intro').classList.add('show');
+    }
+
+    function hideIntro() {
+      document.getElementById('intro').classList.add('hide');
+    }
+
+    function getNameFromPath(path) {
+      return path ? path.replace(/\.[^/.]+$/, "").split("/").pop().replace(/_/g, " ") : "";
+    }
+
+    function typeText(text) {
+      const dialogElement = document.getElementById("dialog-text");
+      dialogElement.textContent = "";
+      let i = 0;
+      typing = true;
+
+      function typeChar() {
+        if (i < text.length) {
+          dialogElement.textContent += text.charAt(i);
+          i++;
+          typingTimeout = setTimeout(typeChar, 30); //text speed
+        } else {
+          typing = false;
+        }
+      }
+
+      clearTimeout(typingTimeout);
+      typeChar();
+    }
+
+    function nextDialog() {
+      if (typing) {
+        clearTimeout(typingTimeout);
+        const current = dialogs[currentIndex];
+        document.getElementById("dialog-text").textContent = current.text ?? "";
+        typing = false;
+        document.getElementById("btnNext").disabled = false;
+        return;
+      }
+
+      const currentDialog = dialogs[currentIndex];
+
+      if (currentDialog.nextt && currentDialog.nextt.url) {
+        window.location.href = currentDialog.nextt.url;
+        return;
+      }
+
+      if (currentIndex < dialogs.length - 1) {
+        currentIndex++;
+        updateDialog();
+      }
+    }
+
+    function prevDialog() {
+      const currentDialog = dialogs[currentIndex];
+
+      if (currentDialog.backk) {
+        if (currentDialog.backk.url) {
+          window.location.href = currentDialog.backk.url;
+          return;
+        } else if (typeof currentDialog.backk.goto === "number") {
+          currentIndex = currentDialog.backk.goto;
+          updateDialog();
+          return;
+        }
+      }
+
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateDialog();
+      }
+    }
+    updateDialog();
+  </script>
+</body>
+
+</html>
